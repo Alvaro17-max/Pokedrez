@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info:
+  title: API Hola Mundo
+  version: 1.0.0
+
+paths:
+  /hola:
+   get:
+    summary: saludo básico
+    responses:
+    '200' :
