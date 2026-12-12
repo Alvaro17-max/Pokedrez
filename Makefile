@@ -2,32 +2,44 @@ SHELL := /bin/bash
 
 help: Bienvenida
   
-Bienvenida: 
-	@echo "----pokedex---"
+
+VERDE := \033[1;32m
+RESET := \033[0m
+
+Bienvenida:
+	@clear
+	@echo "--------------------------------------"
+	@printf "            $(VERDE)POKEDREZ$(RESET)         \n"
+	@echo "--------------------------------------"
 	@echo ""
-	@echo "notas:"
-	@python3 --version
-	@echo ""
-	@echo "'make runf' para levantar el frontend"
-	@echo "'make Menu' para instalar manualmente"
+		
+	@printf "$(VERDE)make runf$(RESET): para levantar el frontend\n"
+	@printf "$(VERDE)make menu$(RESET): para instalar manualmente\n"
 	@echo ""
 
 runf: fvirtual factivar fflask flp
 
-
-Menu:
-	@echo "-----Comandos para Frontend------"
-	@echo "'make fvirtual' para crear el entorno virtual"
-	@echo "'make factivar' para activar el entorno virtual"
+menu:
+	@echo "--------------------------------------"
+	@echo "-------------- FRONTEND --------------"
+	@echo "--------------------------------------"
 	@echo ""
-	@echo "-----Backend------"
+	
+	@printf "$(RESET)make fvirtual$(RESET): para crear el entorno virtual\n"
+	@printf "$(RESET)make factivar$(RESET): para activar el entorno virtual\n"
 	@echo ""
+	
+	@echo "--------------------------------------"
+	@echo "-------------- BACKEND --------------"
+	@echo "--------------------------------------"
+	@echo ""	
 	
 
 fvirtual:
 	@cd ./Frontend && python3 -m venv .venv 
 
 factivar:
-	@echo "######### FRONTEND #########"
+	@echo "---- FRONTEND ----"
+	@echo ""
 	@cd ./Frontend && source .venv/bin/activate && pip install -r requirements.txt && python app.py
 
