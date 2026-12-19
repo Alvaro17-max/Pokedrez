@@ -1,14 +1,23 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokedrez</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <h1>Pokedrez</h1>
+{% extends "base.html" %}
 
-    <!-- TODO: tablero, turnos y llamadas a la API -->
-</body>
-</html>
+{% block title %}Pokedrez{% endblock %}
+
+{% block content %}
+    <section class="board-section">
+        <h1 class="title">Pokedrez</h1>
+
+        <div class="board">
+            {% for row in range(8) %}
+            <div class="board-row">
+                {% for col in range(8) %}
+                <div class="board-cell {{ 'light' if (row + col) % 2 == 0 else 'dark' }}">
+                  <p>
+                    p
+                  </p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
