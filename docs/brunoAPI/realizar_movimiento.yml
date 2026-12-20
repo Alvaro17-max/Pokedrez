@@ -1,0 +1,19 @@
+info:
+  name: realizar_movimiento
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/games/1/moves"
+  body:
+    type: json
+    data: '{"move":"e2e4"}:'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

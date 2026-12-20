@@ -13,7 +13,7 @@ services:
       - ./Backend/schema.sql:/docker-entrypoint-initdb.d/schema.sql:Z
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass123"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -33,7 +33,7 @@ services:
       MYSQL_PORT: 3306
       MYSQL_DATABASE: pokedrezdb
       MYSQL_USER: ronymt
-      MYSQL_PASSWORD: RONNYMT123
+      MYSQL_PASSWORD: RONYMT123
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-change-me}
     ports: 
       - "8000:8000"
@@ -49,7 +49,7 @@ services:
     depends_on:
       - backend
     environment:
-      BACKEND_UTL: http://backend:8000
+      BACKEND_URL: http://backend:8000
     ports: 
       - "5000:5000"
     volumes: 

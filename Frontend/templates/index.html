@@ -2,22 +2,36 @@
 
 {% block title %}Pokedrez{% endblock %}
 
-{% block content %}
-    <section class="board-section">
-        <h1 class="title">Pokedrez</h1>
+{% block head_extra %}
+    <script>
+        function joinGame(event) {
+            event.preventDefault();
+            const gameId = document.getElementById("game-id").value.trim();
+            if (gameId) {
+                window.location.href = `/games/${encodeURIComponent(gameId)}`;
+            }
+            return false;
+        }
+    </script>
+{% endblock %}
 
-        <div class="board">
-            {% for row in range(8) %}
-            <div class="board-row">
-                {% for col in range(8) %}
-                <div class="board-cell {{ 'light' if (row + col) % 2 == 0 else 'dark' }}">
-                  <p>
-                    p
-                  </p>
+{% block content %}
+    <section class="home">
+        <h1 class="title">Pokedrez</h1>
+        <p class="subtitle">Ajedrez conectado a la API</p>
+
+        <div class="home-actions">
+            <form method="post" action="{{ url_for('create_game') }}">
+                <button class="button button-primary" type="submit">Nueva partida</button>
+            </form>
+
+            <form class="join-form" onsubmit="return joinGame(event)">
+                <label for="game-id">ID de partida</label>
+                <div class="join-row">
+                    <input id="game-id" name="game-id" type="text" placeholder="1" required>
+                    <button class="button" type="submit">Unirse</button>
                 </div>
-                {% endfor %}
-            </div>
-            {% endfor %}
+            </form>
         </div>
     </section>
 {% endblock %}

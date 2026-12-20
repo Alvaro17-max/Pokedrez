@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Partida {{ game_id }} - Pokedrez{% endblock %}
+
+{% block head_extra %}
+    <script defer src="{{ url_for('static', filename='game.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+    <section class="board-section board-layout">
+        <aside class="side-panel">
+            <header class="board-header">
+                <h1 class="title">Pokedrez</h1>
+                <p class="game-id">Partida #{{ game_id }}</p>
+            </header>
+
+            <div class="status-bar" role="status" aria-live="polite">
+                <span id="turn-status" class="status-chip">Cargando...</span>
+                <span id="move-status" class="status-chip status-secondary">-</span>
+            </div>
+
+            <p id="error-message" class="error-message" role="alert" hidden></p>
+        </aside>
+
+        <div class="board-wrap">
+            <div id="board" class="board" data-game-id="{{ game_id }}" aria-label="Tablero de ajedrez"></div>
+        </div>
+
+        <aside class="side-panel side-right">
+            <div class="controls">
+                <form method="post" action="{{ url_for('create_game') }}">
+                    <button class="button button-primary" type="submit">Nueva partida</button>
+                </form>
+                <button id="reload-game" class="button" type="button">Actualizar</button>
+            </div>
+        </aside>
+
+        <div id="promotion" class="promotion-overlay" hidden>
+            <div class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotion-title">
+                <p id="promotion-title">Elegí la pieza</p>
+                <div id="promotion-pieces" class="promotion-pieces"></div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
